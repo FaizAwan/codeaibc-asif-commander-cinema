@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>COMMANDER CINEMA — Commander City Karachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#070304; --ink:#0d0507; --panel:#160a0d; --panel2:#1f0d11;
+  --red:#e50914; --red2:#8f060d; --crimson:#ff2a33;
+  --gold:#d4a94e; --gold2:#f3d38a; --cream:#f7ead2; --muted:#c9a9a4;
+  --line:rgba(212,169,78,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--cream);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;min-height:36px}
+::selection{background:var(--red);color:#fff}
+.bebas{font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:.02em}
+.serif-i{font-family:"Playfair Display",serif;font-style:italic}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(16px,4vw,44px);background:linear-gradient(180deg,rgba(0,0,0,.75),transparent);pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--cream)}
+.brand .mark{width:40px;height:40px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;
+  color:var(--gold2);font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:21px;background:rgba(0,0,0,.45)}
+.brand b{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:23px;letter-spacing:.14em;line-height:1}
+.brand small{display:block;font-size:9.5px;letter-spacing:.32em;color:var(--gold);font-weight:700;margin-top:3px}
+.topnav{display:flex;gap:8px}
+.topnav a{color:var(--cream);text-decoration:none;font-size:12.5px;font-weight:700;letter-spacing:.12em;
+  padding:10px 14px;border:1px solid rgba(247,234,210,.25);border-radius:999px;background:rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+.topnav a.cta{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:640px){.topnav a:not(.cta){display:none}.brand{gap:8px;min-width:0}.brand b{font-size:14px;letter-spacing:.06em;display:block;max-width:112px;line-height:1.1}.brand small{display:none}.brand .mark{width:34px;height:34px;font-size:17px;flex:none}.topbar{padding:12px 14px;gap:10px}.topnav{flex:none}.topnav a{padding:9px 12px;font-size:11.5px;white-space:nowrap}.hero-title{font-size:10vw;white-space:nowrap;letter-spacing:0}.hero-sub{font-size:14px;max-width:92vw}.seat-row{gap:5px}.seat-row .rl{width:14px;font-size:13px}section{padding-left:14px;padding-right:14px}.panel{padding:16px 12px}}
+
+/* ---------- pinned scroll-3D hero ---------- */
+.hero-scroll{height:360vh;position:relative}
+.hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% 47%;
+  transform-origin:48.5% 47%;will-change:transform;filter:saturate(1.12) contrast(1.05)}
+.hero-shade{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 50% 42%,transparent 40%,rgba(0,0,0,.55) 100%),
+  linear-gradient(180deg,rgba(0,0,0,.55),transparent 26%,transparent 62%,rgba(7,3,4,.92))}
+.curtain{position:absolute;top:0;bottom:0;width:16vw;z-index:3;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#4a0208 0 14px,#7d0410 14px 28px,#380107 28px 42px);
+  box-shadow:inset -30px 0 50px rgba(0,0,0,.8)}
+.curtain.l{left:0}.curtain.r{right:0;transform:scaleX(-1)}
+.hero-copy{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:0 18px;pointer-events:none}
+.hero-eyebrow{font-size:clamp(10px,2.6vw,13px);letter-spacing:.5em;font-weight:800;color:var(--gold2);text-transform:uppercase}
+.hero-title{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:clamp(56px,13.2vw,205px);max-width:100%;line-height:.88;color:#fff;
+  text-shadow:0 10px 60px rgba(0,0,0,.85),0 0 90px rgba(229,9,20,.45);margin-top:10px}
+.hero-title .gold{color:var(--gold2)}
+.hero-sub{margin-top:14px;font-size:clamp(14px,3.6vw,19px);color:var(--cream);max-width:560px;text-shadow:0 2px 18px #000}
+.hero-sub .serif-i{color:var(--gold2);font-size:1.12em}
+.screen-reveal{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:20px;opacity:0;pointer-events:none;
+  background:radial-gradient(90% 80% at 50% 45%,rgba(20,2,4,.25),rgba(0,0,0,.88) 90%)}
+.screen-reveal img{width:min(300px,62vw);aspect-ratio:2/3;object-fit:cover;border-radius:10px;
+  border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.9),0 0 80px rgba(229,9,20,.35)}
+.screen-reveal h2{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:clamp(44px,11vw,110px);line-height:.95;color:#fff;margin-top:20px}
+.screen-reveal p{color:var(--gold2);letter-spacing:.34em;font-size:11px;font-weight:800;text-transform:uppercase;margin-top:8px}
+.hero-hint{position:absolute;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%);z-index:6;text-align:center;color:var(--cream);font-size:11px;letter-spacing:.34em;font-weight:800}
+.hero-hint .mouse{width:24px;height:38px;border:1.5px solid rgba(247,234,210,.7);border-radius:14px;margin:0 auto 8px;position:relative}
+.hero-hint .mouse::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;border-radius:3px;
+  background:var(--gold2);transform:translateX(-50%);animation:drop 1.6s ease-in-out infinite}
+@keyframes drop{0%{opacity:1;transform:translate(-50%,0)}70%{opacity:0;transform:translate(-50%,13px)}100%{opacity:0}}
+.hero-progress{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));width:0;z-index:7}
+.phase{position:absolute;left:clamp(16px,4vw,44px);bottom:34px;z-index:6;font-family:"Bebas Neue","Arial Narrow",sans-serif;
+  font-size:clamp(20px,4.5vw,32px);letter-spacing:.14em;color:rgba(247,234,210,.9)}
+.phase span{color:var(--red)}
+@media(max-width:640px){
+  .curtain{width:9vw}
+  .hero-img{object-position:48% 46%}
+  .phase{display:none}
+  .hero-title{font-size:9.4vw;white-space:nowrap}
+}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:linear-gradient(90deg,#1a0508,#2b070b,#1a0508);padding:14px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 26s linear infinite}
+.marquee span{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:26px;letter-spacing:.18em;color:var(--gold2);padding:0 22px;white-space:nowrap}
+.marquee span i{color:var(--red);font-style:normal}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(64px,10vw,120px) clamp(18px,5vw,64px);max-width:1320px;margin:0 auto}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:38px}
+.sec-head .kick{font-size:11px;letter-spacing:.42em;font-weight:800;color:var(--red);text-transform:uppercase}
+.sec-head h2{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:clamp(48px,9vw,96px);line-height:.92;color:#fff;margin-top:8px}
+.sec-head h2 em{font-style:normal;color:var(--gold2)}
+.sec-head p{max-width:380px;color:var(--muted);font-size:15px;line-height:1.65}
+.demo-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.22em;color:#0d0507;background:var(--gold);
+  padding:4px 9px;border-radius:4px;text-transform:uppercase;vertical-align:middle}
+
+/* posters */
+.posters{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,26px);perspective:1200px}
+@media(max-width:900px){.posters{grid-template-columns:repeat(2,1fr)}}
+.poster{background:var(--panel);border:1px solid rgba(212,169,78,.18);border-radius:16px;overflow:hidden;
+  transition:border-color .3s;transform-style:preserve-3d;will-change:transform}
+.poster:hover{border-color:var(--gold)}
+.poster .art{position:relative;aspect-ratio:2/3;overflow:hidden}
+.poster .art img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.poster:hover .art img{transform:scale(1.08)}
+.poster .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.75))}
+.poster .badge{position:absolute;top:12px;left:12px;z-index:2}
+.poster .rate{position:absolute;top:12px;right:12px;z-index:2;background:rgba(0,0,0,.65);border:1px solid var(--line);
+  color:var(--gold2);font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px}
+.poster .body{padding:18px}
+.poster h3{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:30px;letter-spacing:.06em;color:#fff;line-height:1}
+.poster .meta{color:var(--muted);font-size:13px;margin:7px 0 14px}
+.times{display:flex;flex-wrap:wrap;gap:8px}
+.times button{background:transparent;border:1px solid rgba(247,234,210,.3);color:var(--cream);
+  padding:9px 13px;border-radius:999px;font-size:13px;font-weight:700;transition:.2s}
+.times button:hover,.times button.on{background:var(--red);border-color:var(--red);color:#fff}
+
+/* experience */
+.exp-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(14px,2.4vw,26px)}
+@media(max-width:860px){.exp-grid{grid-template-columns:1fr}}
+.exp-card{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(212,169,78,.2);min-height:340px}
+.exp-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.exp-card .veil{position:absolute;inset:0;background:linear-gradient(200deg,transparent 30%,rgba(0,0,0,.88))}
+.exp-card .txt{position:absolute;left:0;right:0;bottom:0;padding:26px}
+.exp-card h3{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:clamp(34px,6vw,52px);color:#fff;line-height:.95}
+.exp-card p{color:var(--muted);font-size:14.5px;line-height:1.6;max-width:440px;margin-top:8px}
+.exp-stack{display:grid;gap:clamp(14px,2.4vw,26px)}
+.exp-stack .exp-card{min-height:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid rgba(212,169,78,.2);border-radius:16px;padding:22px;background:var(--panel);text-align:center}
+.stat b{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:44px;color:var(--gold2);display:block;line-height:1}
+.stat span{font-size:11px;letter-spacing:.24em;color:var(--muted);font-weight:700;text-transform:uppercase}
+
+/* booking */
+.booking-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(16px,3vw,34px);align-items:start}
+@media(max-width:920px){.booking-wrap{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid rgba(212,169,78,.22);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.panel h3{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:28px;letter-spacing:.08em;color:#fff;margin-bottom:14px}
+.panel h3 span{color:var(--red)}
+.chip-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
+.chip{background:transparent;border:1px solid rgba(247,234,210,.28);color:var(--cream);border-radius:12px;
+  padding:10px 15px;font-size:13.5px;font-weight:700;text-align:left;transition:.2s}
+.chip small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.08em}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.chip.on small{color:#ffd9d9}
+.screen-bar{margin:6px auto 26px;max-width:520px;text-align:center}
+.screen-bar .curve{height:34px;border-top:4px solid var(--gold2);border-radius:50% 50% 0 0/100% 100% 0 0;
+  filter:drop-shadow(0 -6px 18px rgba(243,211,138,.55))}
+.screen-bar span{font-size:10.5px;letter-spacing:.5em;color:var(--gold);font-weight:800}
+.seatmap{display:grid;gap:9px;justify-items:center}
+.seat-row{display:flex;align-items:center;gap:7px}
+.seat-row .rl{width:20px;text-align:center;font-family:"Bebas Neue","Arial Narrow",sans-serif;color:var(--muted);font-size:16px}
+.seat{width:clamp(25px,6.6vw,42px);height:clamp(28px,6.6vw,40px);border-radius:9px 9px 4px 4px;
+  border:1px solid rgba(247,234,210,.35);background:linear-gradient(180deg,#3a1218,#240a0e);color:transparent;
+  font-size:10px;font-weight:800;transition:.15s;padding:0}
+.seat:hover:not(:disabled){border-color:var(--gold2);transform:translateY(-2px)}
+.seat.prem{background:linear-gradient(180deg,#5a3c10,#332106);border-color:rgba(212,169,78,.6)}
+.seat.sel{background:var(--gold);border-color:var(--gold2);color:#241505;box-shadow:0 6px 20px rgba(212,169,78,.45)}
+.seat:disabled{background:#171114;border-color:rgba(247,234,210,.1);cursor:not-allowed;opacity:.45}
+.aisle{width:clamp(14px,4vw,30px)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:22px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:5px 5px 2px 2px;vertical-align:-3px;margin-right:7px;border:1px solid rgba(247,234,210,.35)}
+.addons{display:grid;gap:10px}
+.addon{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(212,169,78,.2);
+  border-radius:14px;padding:13px 15px;background:var(--panel2)}
+.addon b{font-size:14.5px;color:#fff}
+.addon small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(247,234,210,.35);background:transparent;color:var(--cream);font-size:18px}
+.qty output{min-width:26px;text-align:center;font-weight:800}
+.summary{position:sticky;top:84px}
+@media(max-width:920px){.summary{position:static}}
+.stub{border:1.5px dashed rgba(212,169,78,.5);border-radius:16px;padding:20px;background:linear-gradient(160deg,#1c0a0e,#120609)}
+.stub .film{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:34px;color:#fff;line-height:1}
+.stub dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin-top:16px;font-size:13.5px}
+.stub dt{color:var(--muted);letter-spacing:.1em;font-size:11px;font-weight:800;text-transform:uppercase;padding-top:2px}
+.stub dd{text-align:right;font-weight:700}
+.stub .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);
+  margin-top:16px;padding-top:14px}
+.stub .total b{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:38px;color:var(--gold2)}
+.name-input{width:100%;margin-top:16px;background:#0d0507;border:1px solid rgba(247,234,210,.28);color:var(--cream);
+  border-radius:12px;padding:14px 16px;font:inherit;font-size:15px;min-height:48px}
+.name-input:focus{outline:2px solid var(--gold);border-color:transparent}
+.confirm{width:100%;margin-top:14px;background:linear-gradient(90deg,var(--red2),var(--red));color:#fff;border:none;
+  border-radius:14px;padding:17px;font-weight:800;font-size:16px;letter-spacing:.04em;box-shadow:0 14px 34px rgba(229,9,20,.35)}
+.confirm:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.ticket{display:none;margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--gold)}
+.ticket.show{display:block;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.ticket .thead{background:var(--gold);color:#241505;padding:13px 18px;display:flex;justify-content:space-between;align-items:center}
+.ticket .thead b{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:22px;letter-spacing:.1em}
+.ticket .tbody{background:#fff8ea;color:#2a1608;padding:18px;font-size:14px;line-height:1.75}
+.ticket .code{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:30px;letter-spacing:.22em;color:var(--red2)}
+.note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px clamp(18px,5vw,64px) 70px;text-align:center;
+  background:radial-gradient(80% 160% at 50% 0%,#2b070b,var(--black))}
+footer .big{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:clamp(44px,10vw,130px);line-height:.9;color:#fff}
+footer .big em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+footer p{color:var(--muted);margin-top:14px;font-size:14.5px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track,.hero-hint .mouse::after{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Commander Cinema home">
+    <span class="mark">C</span>
+    <span><b>COMMANDER CINEMA</b><small>COMMANDER CITY · KARACHI</small></span>
+  </a>
+  <nav class="topnav">
+    <a href="#movies">MOVIES</a>
+    <a href="#experience">EXPERIENCE</a>
+    <a class="cta" href="#booking">BOOK SEATS</a>
+  </nav>
+</header>
+
+<!-- PINNED SCROLL-3D: camera flies into the hall, through the seats, into the screen -->
+<div class="hero-scroll" id="top">
+  <div class="hero-sticky">
+    <img class="hero-img" id="heroImg" src="__IMG0__" alt="Premium red cinema hall with rows of velvet seats facing a glowing screen">
+    <div class="hero-shade"></div>
+    <div class="curtain l" id="curtainL"></div>
+    <div class="curtain r" id="curtainR"></div>
+    <div class="hero-copy" id="heroCopy">
+      <div class="hero-eyebrow">Commander City · Karachi</div>
+      <h1 class="hero-title">COMMANDER<br><span class="gold">CINEMA</span></h1>
+      <p class="hero-sub">Velvet seats. A silver screen the size of a dream.<br><span class="serif-i">Scroll — and walk into the hall.</span></p>
+    </div>
+    <div class="screen-reveal" id="screenReveal">
+      <img src="__IMG1__" alt="Midnight City demo movie poster">
+      <h2>THE SHOW BEGINS</h2>
+      <p>Now showing · Demo programme</p>
+    </div>
+    <div class="phase" id="phase">01 <span>/</span> THE HALL</div>
+    <div class="hero-hint" id="heroHint"><div class="mouse"></div>SCROLL</div>
+    <div class="hero-progress" id="heroProgress"></div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<!-- NOW SHOWING -->
+<section id="movies">
+  <div class="sec-head reveal">
+    <div>
+      <div class="kick">Now Showing</div>
+      <h2>ON THE <em>BIG SCREEN</em></h2>
+    </div>
+    <p>Four demo films on this week's programme. Pick a showtime and your seats are one tap away. <span class="demo-tag">Demo posters</span></p>
+  </div>
+  <div class="posters" id="posters"></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="padding-top:0">
+  <div class="sec-head reveal">
+    <div>
+      <div class="kick">The Experience</div>
+      <h2>BUILT FOR <em>THE DARK</em></h2>
+    </div>
+    <p>Every detail tuned for the moment the lights go down — recliner rows, a golden projector beam, and popcorn still warm from the counter.</p>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <img class="parallax" src="__IMG2__" alt="Rows of deep red leather recliner seats in a luxury cinema">
+      <div class="veil"></div>
+      <div class="txt"><h3>RECLINER ROWS</h3><p>Deep-red leather recliners with tray tables and cup holders. Sink in, lean back, disappear into the film.</p></div>
+    </div>
+    <div class="exp-stack">
+      <div class="exp-card reveal">
+        <img class="parallax" src="__IMG3__" alt="Vintage film projector casting a golden beam through the dark">
+        <div class="veil"></div>
+        <div class="txt"><h3>THE GOLDEN BEAM</h3><p>Laser projection with that old-school glow — dust dancing in the light above your head.</p></div>
+      </div>
+      <div class="exp-card reveal">
+        <img class="parallax" src="__IMG4__" alt="A bucket of popcorn held up in front of cinema seats">
+        <div class="veil"></div>
+        <div class="txt"><h3>POPCORN, ALWAYS</h3><p>Buttered, salted, or caramel — add a bucket to your booking and it waits at your seat.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="stats reveal">
+    <div class="stat"><b>4</b><span>Screens</span></div>
+    <div class="stat"><b>420</b><span>Recliner seats</span></div>
+    <div class="stat"><b>4K</b><span>Laser projection</span></div>
+    <div class="stat"><b>7.1</b><span>Surround sound</span></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" style="padding-top:0">
+  <div class="sec-head reveal">
+    <div>
+      <div class="kick">Book Your Seats</div>
+      <h2>PICK YOUR <em>SPOT</em></h2>
+    </div>
+    <p>Choose a day, a film and a showtime — then tap your seats on the map. Prices shown are demo prices.</p>
+  </div>
+
+  <div class="booking-wrap">
+    <div class="panel reveal">
+      <h3>1 · DAY</h3>
+      <div class="chip-row" id="dayChips"></div>
+      <h3>2 · FILM <span>&amp;</span> SHOWTIME</h3>
+      <div class="chip-row" id="filmChips"></div>
+      <div class="chip-row" id="timeChips"></div>
+      <h3>3 · YOUR SEATS</h3>
+      <div class="screen-bar"><div class="curve"></div><span>SCREEN</span></div>
+      <div class="seatmap" id="seatmap" role="group" aria-label="Seat map"></div>
+      <div class="legend">
+        <span><i style="background:linear-gradient(180deg,#3a1218,#240a0e)"></i>Standard · Rs 800</span>
+        <span><i style="background:linear-gradient(180deg,#5a3c10,#332106)"></i>Premium · Rs 1,200</span>
+        <span><i style="background:var(--gold)"></i>Your seat</span>
+        <span><i style="background:#171114;opacity:.5"></i>Taken</span>
+      </div>
+      <h3 style="margin-top:30px">4 · SNACKS</h3>
+      <div class="addons" id="addons"></div>
+    </div>
+
+    <div class="panel summary reveal">
+      <h3>YOUR TICKET</h3>
+      <div class="stub">
+        <div class="film" id="sumFilm">—</div>
+        <dl>
+          <dt>Day</dt><dd id="sumDay">—</dd>
+          <dt>Showtime</dt><dd id="sumTime">—</dd>
+          <dt>Seats</dt><dd id="sumSeats">None yet</dd>
+          <dt>Snacks</dt><dd id="sumSnacks">—</dd>
+        </dl>
+        <div class="total"><span style="color:var(--muted);font-size:12px;letter-spacing:.2em;font-weight:800">TOTAL · DEMO</span><b id="sumTotal">Rs 0</b></div>
+      </div>
+      <input class="name-input" id="guestName" type="text" placeholder="Your name for the ticket" autocomplete="name">
+      <button class="confirm" id="confirmBtn" disabled>Select seats to continue</button>
+      <div class="ticket" id="ticket" aria-live="polite"></div>
+      <p class="note">Demo booking — no payment is taken and no real reservation is made. Show this screen at the counter in the real hall once Commander Cinema opens its doors.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="big">COMMANDER<br><em>CINEMA</em></div>
+  <p>Commander City, Karachi · Lights down. Phones silent. <span class="serif-i" style="color:var(--gold2)">Enjoy the film.</span></p>
+  <p style="font-size:12px;opacity:.7">Demo website — films, posters, showtimes and prices are illustrative.</p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- data ---------- */
+var MOVIES = [
+  {id:"midnight", title:"MIDNIGHT CITY", genre:"Neo-noir Thriller", dur:"2h 08m", rate:"★ 8.7", img:"__IMG1__",
+   alt:"Painted poster: a lone figure with an umbrella on a rain-soaked red neon street", times:["3:00 PM","6:30 PM","9:45 PM"]},
+  {id:"golden", title:"GOLDEN STREET", genre:"Romantic Drama", dur:"1h 56m", rate:"★ 8.4", img:"__IMG5__",
+   alt:"Painted poster: a couple under string lights in an old street at golden dusk", times:["2:30 PM","5:45 PM","8:30 PM"]},
+  {id:"moonlight", title:"MOONLIGHT EXPRESS", genre:"Family Adventure", dur:"1h 48m", rate:"★ 9.0", img:"__IMG6__",
+   alt:"Painted poster: a vintage train crossing a bridge under a huge full moon", times:["12:00 PM","4:15 PM","7:30 PM"]},
+  {id:"ember", title:"EMBER RIDGE", genre:"Epic Action", dur:"2h 21m", rate:"★ 8.9", img:"__IMG7__",
+   alt:"Painted poster: a cloaked hero on a desert cliff at fiery sunset", times:["3:45 PM","7:00 PM","10:30 PM"]}
+];
+var SNACKS = [
+  {id:"pop", name:"Popcorn Bucket", desc:"Buttered, large", price:450},
+  {id:"drink", name:"Soft Drink", desc:"Chilled, 500ml", price:250},
+  {id:"combo", name:"Couple Combo", desc:"2 popcorn + 2 drinks", price:1200}
+];
+var state = {day:0, movie:0, time:1, seats:{}, snacks:{pop:0,drink:0,combo:0}};
+
+/* ---------- marquee ---------- */
+var words = ["NOW SHOWING","COMMANDER CINEMA","COMMANDER CITY KARACHI","4K LASER","RECLINER SEATS","BOOK YOUR SPOT"];
+var half = words.concat(words).map(function(w){return "<span>"+w+" <i>✦</i></span>"}).join("");
+document.getElementById("marqueeTrack").innerHTML = half + half;
+
+/* ---------- hero scroll-3D ---------- */
+var heroImg=document.getElementById("heroImg"), heroCopy=document.getElementById("heroCopy"),
+    reveal=document.getElementById("screenReveal"), hint=document.getElementById("heroHint"),
+    prog=document.getElementById("heroProgress"), phase=document.getElementById("phase"),
+    curL=document.getElementById("curtainL"), curR=document.getElementById("curtainR"),
+    heroScroll=document.querySelector(".hero-scroll");
+var target=0, current=0;
+function heroTarget(){
+  var r=heroScroll.getBoundingClientRect();
+  var total=heroScroll.offsetHeight-window.innerHeight;
+  target=Math.min(1,Math.max(0,-r.top/total));
+}
+function clamp01(v){return Math.min(1,Math.max(0,v))}
+function ease(v){return v*v*(3-2*v)}
+function renderHero(p){
+  var zoom=ease(clamp01(p/0.82));
+  var scale=1.12+zoom*4.6;
+  heroImg.style.transform="scale("+scale.toFixed(3)+")";
+  heroImg.style.filter="saturate("+(1.12+zoom*0.25)+") contrast(1.05) brightness("+(1-zoom*0.18)+")";
+  var copyOut=ease(clamp01(p/0.34));
+  heroCopy.style.opacity=1-copyOut;
+  heroCopy.style.transform="translateY("+(-copyOut*70)+"px) scale("+(1+copyOut*0.22)+")";
+  var curtain=ease(clamp01((p-0.05)/0.4));
+  curL.style.transform="translateX("+(-curtain*105)+"%)";
+  curR.style.transform="scaleX(-1) translateX("+(-curtain*105)+"%)";
+  var rev=ease(clamp01((p-0.8)/0.18));
+  reveal.style.opacity=rev;
+  reveal.style.transform="scale("+(0.92+rev*0.08)+")";
+  hint.style.opacity=1-ease(clamp01(p/0.12));
+  prog.style.width=(p*100)+"%";
+  phase.innerHTML = p<0.35 ? '01 <span>/</span> THE HALL' : (p<0.78 ? '02 <span>/</span> THROUGH THE SEATS' : '03 <span>/</span> INTO THE SCREEN');
+}
+function loop(){
+  current += (target-current)*(reduced?1:0.085);
+  if(Math.abs(target-current)<0.0004) current=target;
+  renderHero(current);
+  requestAnimationFrame(loop);
+}
+window.addEventListener("scroll",heroTarget,{passive:true});
+window.addEventListener("resize",heroTarget);
+heroTarget(); current=target; renderHero(current); requestAnimationFrame(loop);
+
+/* ---------- reveal on scroll + parallax ---------- */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add("in"); io.unobserve(e.target);} });
+},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+var pxImgs=document.querySelectorAll(".parallax");
+function parallax(){
+  if(reduced) return;
+  pxImgs.forEach(function(img){
+    var r=img.parentElement.getBoundingClientRect();
+    if(r.bottom<0||r.top>window.innerHeight) return;
+    var p=(r.top+r.height/2-window.innerHeight/2)/window.innerHeight;
+    img.style.transform="scale(1.14) translateY("+(p*-26)+"px)";
+  });
+}
+window.addEventListener("scroll",parallax,{passive:true}); parallax();
+
+/* ---------- posters ---------- */
+var postersEl=document.getElementById("posters");
+MOVIES.forEach(function(m,mi){
+  var card=document.createElement("article"); card.className="poster reveal";
+  card.innerHTML=
+    '<div class="art"><span class="badge demo-tag">Demo</span><span class="rate">'+m.rate+'</span>'+
+    '<img src="'+m.img+'" alt="'+m.alt+'" loading="lazy"></div>'+
+    '<div class="body"><h3>'+m.title+'</h3><div class="meta">'+m.genre+' · '+m.dur+'</div>'+
+    '<div class="times">'+m.times.map(function(t,ti){
+      return '<button type="button" data-movie="'+mi+'" data-time="'+ti+'">'+t+'</button>';
+    }).join("")+'</div></div>';
+  postersEl.appendChild(card); io.observe(card);
+  if(!reduced){
+    card.addEventListener("pointermove",function(e){
+      var r=card.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
+      card.style.transform="rotateY("+(x*10)+"deg) rotateX("+(-y*8)+"deg) translateY(-4px)";
+    });
+    card.addEventListener("pointerleave",function(){card.style.transform=""});
+  }
+});
+postersEl.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-movie]"); if(!b) return;
+  state.movie=+b.dataset.movie; state.time=+b.dataset.time; state.seats={};
+  syncBooking();
+  document.getElementById("booking").scrollIntoView({behavior:reduced?"auto":"smooth"});
+});
+
+/* ---------- booking ---------- */
+var DAYS=[];
+(function(){
+  var now=new Date();
+  for(var i=0;i<5;i++){
+    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
+    DAYS.push({
+      label: i===0?"Today":d.toLocaleDateString("en-GB",{weekday:"short"}),
+      sub: d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}),
+      full: d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})
+    });
+  }
+})();
+var dayChips=document.getElementById("dayChips"), filmChips=document.getElementById("filmChips"),
+    timeChips=document.getElementById("timeChips"), seatmap=document.getElementById("seatmap"),
+    addonsEl=document.getElementById("addons");
+
+DAYS.forEach(function(d,i){
+  var b=document.createElement("button"); b.type="button"; b.className="chip";
+  b.innerHTML=d.label+"<small>"+d.sub+"</small>";
+  b.addEventListener("click",function(){state.day=i;state.seats={};syncBooking()});
+  dayChips.appendChild(b);
+});
+MOVIES.forEach(function(m,i){
+  var b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=m.title;
+  b.addEventListener("click",function(){state.movie=i;state.time=0;state.seats={};syncBooking()});
+  filmChips.appendChild(b);
+});
+SNACKS.forEach(function(s){
+  var row=document.createElement("div"); row.className="addon";
+  row.innerHTML='<div><b>'+s.name+'</b><small>'+s.desc+' · Rs '+s.price.toLocaleString()+' demo</small></div>'+
+    '<div class="qty"><button type="button" aria-label="Remove one '+s.name+'">−</button>'+
+    '<output id="qty-'+s.id+'">0</output>'+
+    '<button type="button" aria-label="Add one '+s.name+'">+</button></div>';
+  var btns=row.querySelectorAll("button");
+  btns[0].addEventListener("click",function(){state.snacks[s.id]=Math.max(0,state.snacks[s.id]-1);syncSummary()});
+  btns[1].addEventListener("click",function(){state.snacks[s.id]=Math.min(8,state.snacks[s.id]+1);syncSummary()});
+  addonsEl.appendChild(row);
+});
+
+var ROWS="ABCDEFGH".split(""), COLS=8;
+function seatPrice(row){ return (row==="E"||row==="F"||row==="G"||row==="H")?1200:800; }
+function isTaken(row,col){
+  var seed=(state.day+1)*37+(state.movie+1)*91+(state.time+1)*53+row.charCodeAt(0)*7+col*13;
+  var x=Math.sin(seed)*10000; return (x-Math.floor(x))<0.24;
+}
+function buildSeats(){
+  seatmap.innerHTML="";
+  ROWS.forEach(function(row){
+    var r=document.createElement("div"); r.className="seat-row";
+    r.innerHTML='<span class="rl">'+row+'</span>';
+    for(var c=1;c<=COLS;c++){
+      if(c===5){var a=document.createElement("span");a.className="aisle";r.appendChild(a);}
+      (function(row,c){
+        var id=row+c, taken=isTaken(row,c);
+        var b=document.createElement("button"); b.type="button";
+        b.className="seat"+(seatPrice(row)>800?" prem":"")+(state.seats[id]?" sel":"");
+        b.textContent=c; b.disabled=taken;
+        b.setAttribute("aria-label","Seat "+id+(taken?", taken":", Rs "+seatPrice(row)));
+        b.setAttribute("aria-pressed",state.seats[id]?"true":"false");
+        b.addEventListener("click",function(){
+          if(state.seats[id]) delete state.seats[id]; else state.seats[id]=seatPrice(row);
+          buildSeats(); syncSummary();
+        });
+        r.appendChild(b);
+      })(row,c);
+    }
+    var rl=document.createElement("span"); rl.className="rl"; rl.textContent=row; r.appendChild(rl);
+    seatmap.appendChild(r);
+  });
+}
+function buildTimes(){
+  timeChips.innerHTML="";
+  MOVIES[state.movie].times.forEach(function(t,i){
+    var b=document.createElement("button"); b.type="button";
+    b.className="chip"+(i===state.time?" on":""); b.textContent=t;
+    b.addEventListener("click",function(){state.time=i;state.seats={};syncBooking()});
+    timeChips.appendChild(b);
+  });
+}
+function syncSummary(){
+  var m=MOVIES[state.movie];
+  var seatIds=Object.keys(state.seats).sort();
+  var seatTotal=seatIds.reduce(function(s,id){return s+state.seats[id]},0);
+  var snackLines=[], snackTotal=0;
+  SNACKS.forEach(function(s){
+    var q=state.snacks[s.id];
+    document.getElementById("qty-"+s.id).textContent=q;
+    if(q>0){snackLines.push(q+" × "+s.name); snackTotal+=q*s.price;}
+  });
+  document.getElementById("sumFilm").textContent=m.title;
+  document.getElementById("sumDay").textContent=DAYS[state.day].full;
+  document.getElementById("sumTime").textContent=m.times[state.time];
+  document.getElementById("sumSeats").textContent=seatIds.length?seatIds.join(", "):"None yet";
+  document.getElementById("sumSnacks").textContent=snackLines.length?snackLines.join(" · "):"—";
+  document.getElementById("sumTotal").textContent="Rs "+(seatTotal+snackTotal).toLocaleString();
+  var btn=document.getElementById("confirmBtn");
+  btn.disabled=seatIds.length===0;
+  btn.textContent=seatIds.length?("Confirm "+seatIds.length+" seat"+(seatIds.length>1?"s":"")+" · Rs "+(seatTotal+snackTotal).toLocaleString()):"Select seats to continue";
+  document.querySelectorAll("#posters .times button").forEach(function(b){
+    b.classList.toggle("on",+b.dataset.movie===state.movie&&+b.dataset.time===state.time);
+  });
+}
+function syncBooking(){
+  Array.prototype.forEach.call(dayChips.children,function(b,i){b.classList.toggle("on",i===state.day)});
+  Array.prototype.forEach.call(filmChips.children,function(b,i){b.classList.toggle("on",i===state.movie)});
+  buildTimes(); buildSeats(); syncSummary();
+  document.getElementById("ticket").classList.remove("show");
+}
+document.getElementById("confirmBtn").addEventListener("click",function(){
+  var m=MOVIES[state.movie], seatIds=Object.keys(state.seats).sort();
+  if(!seatIds.length) return;
+  var name=(document.getElementById("guestName").value||"Guest").trim()||"Guest";
+  var code="CC-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  var snackLines=SNACKS.filter(function(s){return state.snacks[s.id]>0})
+    .map(function(s){return state.snacks[s.id]+" × "+s.name}).join(" · ")||"No snacks";
+  var t=document.getElementById("ticket");
+  t.innerHTML='<div class="thead"><b>COMMANDER CINEMA</b><span class="demo-tag">Demo ticket</span></div>'+
+    '<div class="tbody"><b>'+m.title+'</b><br>'+DAYS[state.day].full+' · '+m.times[state.time]+
+    '<br>Seats: <b>'+seatIds.join(", ")+'</b> · '+snackLines+
+    '<br>Booked for: <b></b><br><span class="code">'+code+'</span><br>'+
+    '<span style="font-size:12px;color:#7a5a3a">Commander City, Karachi — arrive 20 minutes early. Enjoy the film!</span></div>';
+  t.querySelector(".tbody b:last-of-type").textContent=name;
+  t.classList.remove("show"); void t.offsetWidth; t.classList.add("show");
+  t.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+});
+syncBooking();
+})();
+</script>
+<script src="imgs0.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+</html>

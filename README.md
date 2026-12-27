@@ -1,2 +1,5 @@
-# codeaibc-asif-commander-cinema
-COMMANDER CINEMA by Asif
+# COMMANDER CINEMA
+
+Built by **Asif** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/asif/commander-cinema/
